@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Anaadi Anaahata - Discover the timeless beauty of bhajan lyrics. Learn to sing sacred devotional songs with audio guides and explore ragas.">
+    <meta name="keywords" content="bhajan, lyrics, devotional songs, raga, Indian classical, spiritual music, kirtan">
+    <meta name="author" content="Anaadi Anaahata">
+    <meta name="theme-color" content="#ff9500">
+
+    <title>Anaadi Anaahata — Sacred Bhajan Lyrics & Learning</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='%23ff9500' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='20' fill='%23ff9500'/></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="logo" id="logoBtn" role="button" tabindex="0" aria-label="About Anaadi Anaahata">
+                <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                <span class="logo-text">Anaadi Anaahata</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bhajans.html" class="nav-link">Bhajans</a>
+                <a href="ragas.html" class="nav-link">Ragas</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+        <a href="index.html" class="menu-overlay-link">Home</a>
+        <a href="bhajans.html" class="menu-overlay-link">Bhajans</a>
+        <a href="ragas.html" class="menu-overlay-link">Ragas</a>
+        <a href="#about" class="menu-overlay-link">About</a>
+    </div>
+
+    <!-- Floating Container -->
+    <div class="floating-container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="hero-eyebrow">Sacred • Timeless • Accessible</span>
+
+            <h1 class="hero-title">Anaadi Anaahata</h1>
+            <span class="hero-title-sanskrit">अनादि अनाहत</span>
+
+            <p class="hero-subtitle">
+                Discover the eternal beauty of devotional bhajans. Access lyrics, learn to sing along with audio guides,
+                and explore the rich tapestry of ragas.
+            </p>
+
+            <div style="display: flex; gap: var(--space-lg); flex-wrap: wrap; justify-content: center;">
+                <a href="bhajans.html" class="btn-pill">
+                    <span class="btn-pill-text">Explore Bhajans</span>
+                    <span class="btn-pill-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </span>
+                </a>
+
+                <a href="ragas.html" class="btn btn-outline">
+                    Browse by Raga
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">What We Offer</span>
+                <h2 class="section-title">A Complete Bhajan Experience</h2>
+                <p class="section-description">
+                    Everything you need to discover, learn, and immerse yourself in the sacred world of devotional
+                    music.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <span class="feature-number">01</span>
+                    <div class="feature-icon">📜</div>
+                    <h3 class="feature-title">Curated Lyrics Collection</h3>
+                    <p class="feature-description">
+                        Access a growing library of beautifully formatted bhajan lyrics in Sanskrit, Hindi, and
+                        transliteration for easy reading and singing along.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-number">02</span>
+                    <div class="feature-icon">🎵</div>
+                    <h3 class="feature-title">Audio Learning Guides</h3>
+                    <p class="feature-description">
+                        Learn to sing each bhajan with accompanying audio recordings. Follow along at your own pace and
+                        master the melodies.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-number">03</span>
+                    <div class="feature-icon">🎬</div>
+                    <h3 class="feature-title">Video Tutorials</h3>
+                    <p class="feature-description">
+                        Watch video demonstrations to learn proper pronunciation, rhythm, and the emotional essence of
+                        each devotional song.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-number">04</span>
+                    <div class="feature-icon">🎼</div>
+                    <h3 class="feature-title">Raga Categories</h3>
+                    <p class="feature-description">
+                        Explore bhajans organized by their ragas. Discover the musical frameworks that give each song
+                        its unique character and mood.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-number">05</span>
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Easy to Learn</h3>
+                    <p class="feature-description">
+                        Our collection focuses on accessible bhajans that beginners can learn quickly while still
+                        preserving their spiritual depth.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <span class="feature-number">06</span>
+                    <div class="feature-icon">🙏</div>
+                    <h3 class="feature-title">Spiritual Context</h3>
+                    <p class="feature-description">
+                        Understand the meaning and significance of each bhajan with translations and explanations of
+                        their spiritual context.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Bhajans Section -->
+        <section class="section" id="featured">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Popular Selections</span>
+                <h2 class="section-title">Featured Bhajans</h2>
+                <p class="section-description">
+                    Start your devotional journey with these beloved bhajans, cherished across generations.
+                </p>
+            </div>
+
+            <div class="bhajans-grid">
+                <a href="bhajan-detail.html" class="bhajan-card reveal">
+                    <div class="bhajan-card-image">🙏</div>
+                    <div class="bhajan-card-content">
+                        <span class="bhajan-card-raga">Natabhairavi</span>
+                        <h3 class="bhajan-card-title">Bolo Bolo Sab Mil Bolo</h3>
+                        <p class="bhajan-card-deity">Lord Shiva</p>
+                    </div>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-3xl);">
+                <a href="bhajans.html" class="btn btn-primary">
+                    View All Bhajans →
+                </a>
+            </div>
+        </section>
+
+        <!-- Ragas Preview Section -->
+        <section class="section" id="ragas-preview">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Musical Framework</span>
+                <h2 class="section-title">Explore by Raga</h2>
+                <p class="section-description">
+                    Discover bhajans organized by their underlying ragas — the melodic frameworks of Indian classical
+                    music.
+                </p>
+            </div>
+
+            <div class="ragas-container reveal">
+                <a href="ragas.html" class="raga-pill">
+                    Bhairavi
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Yaman
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Bhupali
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Kafi
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Desh
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Malkauns
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Durga
+                    <span class="raga-pill-count">--</span>
+                </a>
+                <a href="ragas.html" class="raga-pill">
+                    Shivaranjani
+                    <span class="raga-pill-count">--</span>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <a href="ragas.html" class="btn btn-outline">
+                    Explore All Ragas
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Our Mission</span>
+                <h2 class="section-title">Preserving Sacred Traditions</h2>
+            </div>
+
+            <div class="container">
+                <div class="reveal" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p
+                        style="font-size: var(--text-xl); color: var(--color-text-secondary); line-height: 1.9; margin-bottom: var(--space-xl);">
+                        <strong style="color: var(--color-text-primary);">Anaadi Anaahata</strong> — meaning
+                        "beginningless and unstruck" — represents the eternal, cosmic sound that underlies all creation.
+                        Our mission is to make the profound tradition of bhajan singing accessible to everyone.
+                    </p>
+                    <p style="font-size: var(--text-lg); color: var(--color-text-secondary); line-height: 1.8;">
+                        Whether you're a complete beginner or a seasoned practitioner, our curated collection of
+                        easy-to-learn bhajans, complete with lyrics, audio guides, and raga information, will help you
+                        connect with this beautiful spiritual practice.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                        <span class="logo-text">Anaadi Anaahata</span>
+                    </div>
+                    <p class="footer-description">
+                        Making the timeless beauty of devotional bhajans accessible to everyone. Learn, sing, and
+                        connect with the divine through sacred music.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Navigate</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="bhajans.html" class="footer-link">All Bhajans</a>
+                        <a href="ragas.html" class="footer-link">Ragas</a>
+                        <a href="#about" class="footer-link">About</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Popular Ragas</h4>
+                    <div class="footer-links">
+                        <a href="ragas.html" class="footer-link">Bhairavi</a>
+                        <a href="ragas.html" class="footer-link">Yaman</a>
+                        <a href="ragas.html" class="footer-link">Bhupali</a>
+                        <a href="ragas.html" class="footer-link">Desh</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Contribute</a>
+                        <a href="#" class="footer-link">Feedback</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Anaadi Anaahata. Made with 🙏 for devotees everywhere.</span>
+                <span style="font-family: var(--font-sanskrit);">॥ शान्तिः शान्तिः शान्तिः ॥</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Tanpura Widget -->
+    <div class="tanpura-widget collapsed" id="tanpuraWidget">
+        <div class="tanpura-panel">
+            <div class="tanpura-header">
+                <span class="tanpura-title">Tanpura</span>
+                <span class="tanpura-shruti-display" id="tanpuraShrutiDisplay">Sa (C)</span>
+            </div>
+            <div class="tanpura-controls">
+                <button class="tanpura-play-btn" id="tanpuraPlayBtn" aria-label="Play Tanpura">
+                    <span>🎵</span>
+                </button>
+                <select class="tanpura-shruti-select" id="tanpuraShrutiSelect">
+                    <option value="C">C - Sa</option>
+                    <option value="C#">C# - Re♭</option>
+                    <option value="D">D - Re</option>
+                    <option value="D#">D# - Ga♭</option>
+                    <option value="E">E - Ga</option>
+                    <option value="F">F - Ma</option>
+                    <option value="F#">F# - Ma♯</option>
+                    <option value="G">G - Pa</option>
+                    <option value="G#">G# - Dha♭</option>
+                    <option value="A">A - Dha</option>
+                    <option value="A#">A# - Ni♭</option>
+                    <option value="B">B - Ni</option>
+                </select>
+            </div>
+            <div class="tanpura-volume-row">
+                <span class="tanpura-volume-label">🔈</span>
+                <input type="range" class="tanpura-volume-slider" id="tanpuraVolume" min="0" max="1" step="0.05"
+                    value="0.5">
+                <span class="tanpura-volume-label">🔊</span>
+            </div>
+        </div>
+        <button class="tanpura-toggle-btn" id="tanpuraToggle" aria-label="Toggle Tanpura">tanpura</button>
+    </div>
+
+    <!-- About Modal -->
+    <div class="about-modal-overlay" id="aboutModal">
+        <div class="about-modal">
+            <div class="about-modal-logo">
+                <img src="assets/logo.png" alt="Anaadi Anaahata">
+            </div>
+            <h2 class="about-modal-title">Anaadi Anaahata</h2>
+            <p class="about-modal-subtitle">अनादी अनाहत</p>
+            <p class="about-modal-text">
+                <span class="about-modal-highlight">Anahata</span> is the collection of Musical Offerings and Chants
+                from <span class="about-modal-highlight">Anaadi Foundation</span>.
+            </p>
+            <p class="about-modal-text">
+                Anahata refers to the <span class="about-modal-highlight">Heart Chakra</span> and it also means the
+                unbeaten sound — a sound that emanates from within and not just external.
+            </p>
+            <button class="about-modal-close" id="aboutModalClose">Close</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="tanpura.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // About Modal functionality
+        const logoBtn = document.getElementById('logoBtn');
+        const aboutModal = document.getElementById('aboutModal');
+        const aboutModalClose = document.getElementById('aboutModalClose');
+
+        if (logoBtn && aboutModal) {
+            logoBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+            });
+
+            logoBtn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    aboutModal.classList.add('active');
+                }
+            });
+
+            aboutModalClose.addEventListener('click', () => {
+                aboutModal.classList.remove('active');
+            });
+
+            aboutModal.addEventListener('click', (e) => {
+                if (e.target === aboutModal) {
+                    aboutModal.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && aboutModal.classList.contains('active')) {
+                    aboutModal.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

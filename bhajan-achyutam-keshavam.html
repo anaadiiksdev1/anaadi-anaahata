@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn this beautiful bhajan with lyrics, audio guide, and video tutorial. Includes Sanskrit text with transliteration.">
+    <title>Achyutam Keshavam — Anaadi Anaahata</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='%23ff9500' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='20' fill='%23ff9500'/></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Page-specific styles */
+        .bhajan-hero {
+            text-align: center;
+            padding: calc(80px + var(--space-4xl)) var(--space-xl) var(--space-3xl);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .bhajan-hero-raga {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-primary);
+            background: rgba(255, 149, 0, 0.1);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-lg);
+        }
+
+        .bhajan-hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+
+        .bhajan-hero-sanskrit {
+            font-family: var(--font-sanskrit);
+            font-size: var(--text-2xl);
+            color: var(--color-primary);
+            opacity: 0.8;
+            margin-bottom: var(--space-lg);
+        }
+
+        .bhajan-hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2xl);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            flex-wrap: wrap;
+        }
+
+        .bhajan-hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-xl);
+            transition: color var(--transition-base);
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: var(--space-3xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+        }
+
+        .lyrics-main {
+            min-width: 0;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .sidebar-card-title {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .raga-info {
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-name {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .raga-description {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .raga-scales {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-md);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 149, 0, 0.1);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .related-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .related-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+
+        .related-item:hover {
+            background: rgba(255, 149, 0, 0.08);
+        }
+
+        .related-item-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.2), rgba(255, 215, 0, 0.1));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+            flex-shrink: 0;
+        }
+
+        .related-item-info {
+            min-width: 0;
+        }
+
+        .related-item-title {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .related-item-raga {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+        }
+
+        /* Video placeholder */
+        .video-container {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--space-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .video-placeholder-icon {
+            font-size: var(--text-5xl);
+            opacity: 0.5;
+        }
+
+        .video-placeholder-text {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+
+        /* Lyrics section */
+        .lyrics-section-title {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .lyrics-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--space-lg);
+            }
+
+            .sidebar-card {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                <span class="logo-text">Anaadi Anaahata</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bhajans.html" class="nav-link">Bhajans</a>
+                <a href="ragas.html" class="nav-link">Ragas</a>
+                <a href="index.html#about" class="nav-link">About</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+        <a href="index.html" class="menu-overlay-link">Home</a>
+        <a href="bhajans.html" class="menu-overlay-link">Bhajans</a>
+        <a href="ragas.html" class="menu-overlay-link">Ragas</a>
+        <a href="index.html#about" class="menu-overlay-link">About</a>
+    </div>
+
+    <!-- Floating Container -->
+    <div class="floating-container">
+
+        <!-- Bhajan Hero -->
+        <div class="bhajan-hero">
+            <a href="bhajans.html" class="back-link reveal">← Back to All Bhajans</a>
+
+            <span class="bhajan-hero-raga reveal">Yaman</span>
+
+            <h1 class="bhajan-hero-title reveal">Achyutam Keshavam</h1>
+            <p class="bhajan-hero-sanskrit reveal">अच्युतं केशवं</p>
+
+            <div class="bhajan-hero-meta reveal">
+                <span class="bhajan-hero-meta-item">🙏 Lord Krishna</span>
+                <span class="bhajan-hero-meta-item">🎵 Yaman</span>
+                <span class="bhajan-hero-meta-item">⏱️ ~5 min</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-wrapper">
+
+            <!-- Main Lyrics Section -->
+            <div class="lyrics-main">
+
+                <!-- Audio Player -->
+                <div class="media-player reveal">
+                    <div class="media-player-controls">
+                        <button class="play-button" aria-label="Play">
+                            <span>▶</span>
+                        </button>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <span class="time-display">0:00 / 5:23</span>
+                    </div>
+                </div>
+
+                <!-- Video Section (Placeholder) -->
+                <div class="video-container reveal">
+                    <span class="video-placeholder-icon">🎬</span>
+                    <span class="video-placeholder-text">Video will be added soon</span>
+                </div>
+
+                <!-- Lyrics -->
+                <div class="lyrics-container reveal">
+
+                    <h2 class="lyrics-section-title">Lyrics</h2>
+
+                    <div class="lyrics-content">
+
+                        <!-- Verse 1 -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                अच्युतं केशवं कृष्ण दामोदरं<br>
+                                राम नारायणं जनकी वल्लभम्
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Achyutam Keshavam Krishna Damodaram<br>
+                                Rama Narayanam Janaki Vallabham
+                            </p>
+                            <p class="lyrics-line">
+                                The infallible one, beautiful-haired Krishna, bound by a rope<br>
+                                Rama, Narayana, beloved of Janaki (Sita)
+                            </p>
+                        </div>
+
+                        <!-- Verse 2 -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                कौस्तुभं देवकीनंदनं वासुदेवं<br>
+                                देवकी नंदनं गोपी वल्लभम्
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Kaustubham Devakinandanam Vasudevam<br>
+                                Devaki Nandanam Gopi Vallabham
+                            </p>
+                            <p class="lyrics-line">
+                                Wearer of the Kaustubha gem, son of Devaki, Vasudeva<br>
+                                Devaki's delight, beloved of the Gopis
+                            </p>
+                        </div>
+
+                        <!-- Verse 3 -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                पुण्डरीकाक्षं नवनीतचोरं<br>
+                                नंदगोपालं कंसघातकम्
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Pundarikaksham Navanita Choram<br>
+                                Nandagopalam Kamsaghatakam
+                            </p>
+                            <p class="lyrics-line">
+                                Lotus-eyed one, stealer of butter<br>
+                                Nanda's cowherd, slayer of Kamsa
+                            </p>
+                        </div>
+
+                        <!-- Refrain -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                अच्युतं केशवं कृष्ण दामोदरं<br>
+                                राम नारायणं जनकी वल्लभम्
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Achyutam Keshavam Krishna Damodaram<br>
+                                Rama Narayanam Janaki Vallabham
+                            </p>
+                            <p class="lyrics-line">
+                                (Refrain repeats)
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Meaning Section -->
+                <div class="lyrics-container reveal" style="margin-top: var(--space-3xl);">
+                    <h2 class="lyrics-section-title">Meaning & Significance</h2>
+
+                    <div style="color: var(--color-text-secondary); line-height: 1.9;">
+                        <p style="margin-bottom: var(--space-lg);">
+                            <strong>"Achyutam Keshavam"</strong> is one of the most beloved bhajans dedicated to Lord
+                            Krishna and Lord Vishnu. The word "Achyuta" means "the infallible one" - one who never fails
+                            his devotees. "Keshava" refers to Krishna's beautiful hair.
+                        </p>
+                        <p style="margin-bottom: var(--space-lg);">
+                            The bhajan beautifully describes various names and forms of the Lord: Damodara (bound by a
+                            rope by Yashoda), Narayana, Vasudeva (son of Vasudeva), and Nandagopala (cowherd boy of
+                            Nanda). Each name evokes a different loving aspect of the divine.
+                        </p>
+                        <p>
+                            The reference to "Navanita Chora" (butter thief) recalls the playful childhood stories of
+                            Krishna stealing butter, while "Kamsaghataka" (slayer of Kamsa) reminds us of his heroic
+                            deeds. This bhajan is perfect for meditation and devotional practice.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <!-- Raga Info -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Raga Information</h3>
+                    <div class="raga-info">
+                        <p class="raga-name">Yaman</p>
+                        <p class="raga-description">
+                            Yaman (also called Kalyan) is one of the most fundamental ragas in Hindustani classical
+                            music. It uses all seven notes with teevra (sharp) Ma. Known for its serene, romantic, and
+                            devotional mood, it is traditionally performed in early evening.
+                        </p>
+                        <div class="raga-scales">
+                            <div>Aroha: N R G M̃ D N S'</div>
+                            <div>Avaroha: S' N D P M̃ G R S</div>
+                        </div>
+                    </div>
+                    <a href="ragas.html" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                        View All in Yaman
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" id="copyLyrics">
+                            📋 Copy Lyrics
+                        </button>
+                        <button class="action-btn">
+                            🔗 Share
+                        </button>
+                        <button class="action-btn">
+                            🖨️ Print
+                        </button>
+                        <button class="action-btn">
+                            ⭐ Favorite
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Related Bhajans -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Related Krishna Bhajans</h3>
+                    <div class="related-list">
+                        <a href="bhajan-hare-krishna.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Hare Krishna Mahamantra</p>
+                                <p class="related-item-raga">Kafi</p>
+                            </div>
+                        </a>
+                        <a href="bhajan-raghupati-raghav.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Raghupati Raghav Raja Ram</p>
+                                <p class="related-item-raga">Bhairavi</p>
+                            </div>
+                        </a>
+                        <a href="bhajan-detail.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Bolo Bolo Sab Mil Bolo</p>
+                                <p class="related-item-raga">Natabhairavi</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" style="margin-top: var(--space-5xl);">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">Anaadi Anaahata</span>
+                    </div>
+                    <p class="footer-description">
+                        Making the timeless beauty of devotional bhajans accessible to everyone.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Navigate</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="bhajans.html" class="footer-link">All Bhajans</a>
+                        <a href="ragas.html" class="footer-link">Ragas</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Ragas</h4>
+                    <div class="footer-links">
+                        <a href="ragas.html" class="footer-link">Bhairavi</a>
+                        <a href="ragas.html" class="footer-link">Yaman</a>
+                        <a href="ragas.html" class="footer-link">Bhupali</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Contribute</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Anaadi Anaahata</span>
+                <span style="font-family: var(--font-sanskrit);">॥ शान्तिः ॥</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Tanpura Widget -->
+    <div class="tanpura-widget collapsed" id="tanpuraWidget">
+        <div class="tanpura-panel">
+            <div class="tanpura-header">
+                <span class="tanpura-title">Tanpura</span>
+                <span class="tanpura-shruti-display" id="tanpuraShrutiDisplay">Sa (C)</span>
+            </div>
+            <div class="tanpura-controls">
+                <button class="tanpura-play-btn" id="tanpuraPlayBtn" aria-label="Play Tanpura">
+                    <span>🎵</span>
+                </button>
+                <select class="tanpura-shruti-select" id="tanpuraShrutiSelect">
+                    <option value="C">C - Sa</option>
+                    <option value="C#">C# - Re♭</option>
+                    <option value="D">D - Re</option>
+                    <option value="D#">D# - Ga♭</option>
+                    <option value="E">E - Ga</option>
+                    <option value="F">F - Ma</option>
+                    <option value="F#">F# - Ma♯</option>
+                    <option value="G">G - Pa</option>
+                    <option value="G#">G# - Dha♭</option>
+                    <option value="A">A - Dha</option>
+                    <option value="A#">A# - Ni♭</option>
+                    <option value="B">B - Ni</option>
+                </select>
+            </div>
+            <div class="tanpura-volume-row">
+                <span class="tanpura-volume-label">🔈</span>
+                <input type="range" class="tanpura-volume-slider" id="tanpuraVolume" min="0" max="1" step="0.05"
+                    value="0.5">
+                <span class="tanpura-volume-label">🔊</span>
+            </div>
+        </div>
+        <button class="tanpura-toggle-btn" id="tanpuraToggle" aria-label="Toggle Tanpura">tanpura</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="tanpura.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

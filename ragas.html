@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore bhajans organized by their ragas. Discover the melodic frameworks of Indian classical music and find devotional songs in each raga.">
+    <title>Ragas — Anaadi Anaahata</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='%23ff9500' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='20' fill='%23ff9500'/></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Page-specific styles */
+        .ragas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .raga-card {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-2xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all var(--transition-slow);
+            position: relative;
+        }
+
+        .raga-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .raga-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 149, 0, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .raga-card:hover::before {
+            opacity: 1;
+        }
+
+        .raga-card-header {
+            padding: var(--space-2xl) var(--space-xl) var(--space-lg);
+            background: linear-gradient(180deg, rgba(255, 149, 0, 0.08), transparent);
+        }
+
+        .raga-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.25), rgba(255, 215, 0, 0.15));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-card-name {
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .raga-card-sanskrit {
+            font-family: var(--font-sanskrit);
+            font-size: var(--text-lg);
+            color: var(--color-primary);
+            opacity: 0.8;
+        }
+
+        .raga-card-content {
+            padding: 0 var(--space-xl) var(--space-xl);
+        }
+
+        .raga-card-description {
+            color: var(--color-text-secondary);
+            font-size: var(--text-base);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+        }
+
+        .raga-meta-item span:first-child {
+            font-size: var(--text-base);
+        }
+
+        .raga-card-scales {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-card-scales div {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .raga-card-scales div:not(:last-child) {
+            margin-bottom: var(--space-xs);
+        }
+
+        .raga-card-scales strong {
+            color: var(--color-text-secondary);
+            min-width: 60px;
+        }
+
+        .raga-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) var(--space-xl);
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .raga-bhajan-count {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+        }
+
+        .raga-view-link {
+            font-size: var(--text-sm);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: gap var(--transition-base);
+        }
+
+        .raga-card:hover .raga-view-link {
+            gap: var(--space-sm);
+        }
+
+        /* Intro section */
+        .ragas-intro {
+            max-width: 800px;
+            margin: 0 auto var(--space-4xl);
+            text-align: center;
+        }
+
+        .ragas-intro-text {
+            font-size: var(--text-lg);
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Time categories */
+        .time-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-3xl);
+            padding: var(--space-lg);
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .time-legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .time-legend-icon {
+            font-size: var(--text-lg);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                <span class="logo-text">Anaadi Anaahata</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bhajans.html" class="nav-link">Bhajans</a>
+                <a href="ragas.html" class="nav-link">Ragas</a>
+                <a href="index.html#about" class="nav-link">About</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+        <a href="index.html" class="menu-overlay-link">Home</a>
+        <a href="bhajans.html" class="menu-overlay-link">Bhajans</a>
+        <a href="ragas.html" class="menu-overlay-link">Ragas</a>
+        <a href="index.html#about" class="menu-overlay-link">About</a>
+    </div>
+
+    <!-- Floating Container -->
+    <div class="floating-container">
+
+        <!-- Page Header -->
+        <section class="section" style="padding-top: calc(80px + var(--space-4xl));">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Musical Framework</span>
+                <h1 class="section-title">Explore Ragas</h1>
+                <p class="section-description">
+                    Discover the melodic frameworks that give each bhajan its unique character, mood, and spiritual
+                    essence.
+                </p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="ragas-intro reveal">
+                <p class="ragas-intro-text">
+                    A <strong style="color: var(--color-text-primary);">raga</strong> (राग) is a melodic framework in
+                    Indian classical music. Each raga has a specific set of notes, characteristic phrases, and an
+                    associated mood or time of day. Understanding ragas helps you appreciate the deeper dimension of
+                    bhajan music.
+                </p>
+            </div>
+
+            <!-- Time Legend -->
+            <div class="time-legend reveal">
+                <div class="time-legend-item">
+                    <span class="time-legend-icon">🌅</span>
+                    <span>Morning Raga</span>
+                </div>
+                <div class="time-legend-item">
+                    <span class="time-legend-icon">☀️</span>
+                    <span>Afternoon Raga</span>
+                </div>
+                <div class="time-legend-item">
+                    <span class="time-legend-icon">🌆</span>
+                    <span>Evening Raga</span>
+                </div>
+                <div class="time-legend-item">
+                    <span class="time-legend-icon">🌙</span>
+                    <span>Night Raga</span>
+                </div>
+                <div class="time-legend-item">
+                    <span class="time-legend-icon">✨</span>
+                    <span>Any Time</span>
+                </div>
+            </div>
+
+            <!-- Ragas Grid -->
+            <div class="ragas-grid">
+
+                <!-- Bhairavi -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌅</div>
+                        <h2 class="raga-card-name">Bhairavi</h2>
+                        <p class="raga-card-sanskrit">भैरवी</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            Known as the "Queen of Ragas," Bhairavi evokes deep devotion and pathos. It's traditionally
+                            sung at dawn to conclude night-long sessions.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌅</span> Early Morning
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Devotional, Serene
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R♭ G♭ M P D♭ N♭ S'</div>
+                            <div><strong>Avaroha:</strong> S' N♭ D♭ P M G♭ R♭ S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Yaman -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌆</div>
+                        <h2 class="raga-card-name">Yaman</h2>
+                        <p class="raga-card-sanskrit">यमन</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            One of the most fundamental ragas, Yaman creates a mood of peace, romance, and devotion.
+                            Often the first raga taught to students.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌆</span> Early Evening
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Peaceful, Romantic
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> N R G M♯ D N S'</div>
+                            <div><strong>Avaroha:</strong> S' N D P M♯ G R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bhupali -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌙</div>
+                        <h2 class="raga-card-name">Bhupali</h2>
+                        <p class="raga-card-sanskrit">भूपाली</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            A pentatonic raga that evokes feelings of devotion and gentle longing. Its simplicity makes
+                            it ideal for beginners.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌙</span> First Quarter of Night
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Devotional, Longing
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R G P D S'</div>
+                            <div><strong>Avaroha:</strong> S' D P G R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kafi -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌙</div>
+                        <h2 class="raga-card-name">Kafi</h2>
+                        <p class="raga-card-sanskrit">काफी</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            A versatile raga associated with Holi and spring. It carries a playful, romantic quality
+                            with deep emotional resonance.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌙</span> Late Night
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Playful, Romantic
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R G♭ M P D N♭ S'</div>
+                            <div><strong>Avaroha:</strong> S' N♭ D P M G♭ R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Desh -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌙</div>
+                        <h2 class="raga-card-name">Desh</h2>
+                        <p class="raga-card-sanskrit">देश</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            A beautiful raga evoking the monsoon season and longing for home. It creates a nostalgic,
+                            patriotic mood.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌙</span> Second Quarter of Night
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Nostalgic, Longing
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R M P N S'</div>
+                            <div><strong>Avaroha:</strong> S' N D P M G R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Malkauns -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌙</div>
+                        <h2 class="raga-card-name">Malkauns</h2>
+                        <p class="raga-card-sanskrit">मालकौंस</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            A powerful pentatonic raga with a deep, meditative quality. Associated with Lord Shiva and
+                            midnight meditation.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌙</span> Midnight
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Meditative, Intense
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S G♭ M D♭ N♭ S'</div>
+                            <div><strong>Avaroha:</strong> S' N♭ D♭ M G♭ S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Durga -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">🌙</div>
+                        <h2 class="raga-card-name">Durga</h2>
+                        <p class="raga-card-sanskrit">दुर्गा</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            Named after Goddess Durga, this pentatonic raga evokes courage and devotion. Simple yet
+                            powerful in its emotional impact.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>🌙</span> Night
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Courageous, Devotional
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R M P D S'</div>
+                            <div><strong>Avaroha:</strong> S' D P M R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shivaranjani -->
+                <div class="raga-card reveal">
+                    <div class="raga-card-header">
+                        <div class="raga-card-icon">✨</div>
+                        <h2 class="raga-card-name">Shivaranjani</h2>
+                        <p class="raga-card-sanskrit">शिवरंजनी</p>
+                    </div>
+                    <div class="raga-card-content">
+                        <p class="raga-card-description">
+                            A pentatonic raga that "pleases Lord Shiva." It creates a sweet, melancholic mood and is
+                            popular in film music.
+                        </p>
+                        <div class="raga-card-meta">
+                            <span class="raga-meta-item">
+                                <span>✨</span> Any Time
+                            </span>
+                            <span class="raga-meta-item">
+                                <span>🎭</span> Sweet, Melancholic
+                            </span>
+                        </div>
+                        <div class="raga-card-scales">
+                            <div><strong>Aroha:</strong> S R G♭ P D S'</div>
+                            <div><strong>Avaroha:</strong> S' D P G♭ R S</div>
+                        </div>
+                    </div>
+                    <div class="raga-card-footer">
+                        <span class="raga-bhajan-count">-- bhajans</span>
+                        <a href="bhajans.html" class="raga-view-link">
+                            View All <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">Anaadi Anaahata</span>
+                    </div>
+                    <p class="footer-description">
+                        Making the timeless beauty of devotional bhajans accessible to everyone.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Navigate</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="bhajans.html" class="footer-link">All Bhajans</a>
+                        <a href="ragas.html" class="footer-link">Ragas</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Ragas</h4>
+                    <div class="footer-links">
+                        <a href="ragas.html" class="footer-link">Bhairavi</a>
+                        <a href="ragas.html" class="footer-link">Yaman</a>
+                        <a href="ragas.html" class="footer-link">Bhupali</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Contribute</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Anaadi Anaahata</span>
+                <span style="font-family: var(--font-sanskrit);">॥ शान्तिः ॥</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Tanpura Widget -->
+    <div class="tanpura-widget collapsed" id="tanpuraWidget">
+        <div class="tanpura-panel">
+            <div class="tanpura-header">
+                <span class="tanpura-title">Tanpura</span>
+                <span class="tanpura-shruti-display" id="tanpuraShrutiDisplay">Sa (C)</span>
+            </div>
+            <div class="tanpura-controls">
+                <button class="tanpura-play-btn" id="tanpuraPlayBtn" aria-label="Play Tanpura">
+                    <span>🎵</span>
+                </button>
+                <select class="tanpura-shruti-select" id="tanpuraShrutiSelect">
+                    <option value="C">C - Sa</option>
+                    <option value="C#">C# - Re♭</option>
+                    <option value="D">D - Re</option>
+                    <option value="D#">D# - Ga♭</option>
+                    <option value="E">E - Ga</option>
+                    <option value="F">F - Ma</option>
+                    <option value="F#">F# - Ma♯</option>
+                    <option value="G">G - Pa</option>
+                    <option value="G#">G# - Dha♭</option>
+                    <option value="A">A - Dha</option>
+                    <option value="A#">A# - Ni♭</option>
+                    <option value="B">B - Ni</option>
+                </select>
+            </div>
+            <div class="tanpura-volume-row">
+                <span class="tanpura-volume-label">🔈</span>
+                <input type="range" class="tanpura-volume-slider" id="tanpuraVolume" min="0" max="1" step="0.05"
+                    value="0.5">
+                <span class="tanpura-volume-label">🔊</span>
+            </div>
+        </div>
+        <button class="tanpura-toggle-btn" id="tanpuraToggle" aria-label="Toggle Tanpura">tanpura</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="tanpura.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

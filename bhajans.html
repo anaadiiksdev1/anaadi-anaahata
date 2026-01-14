@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse our complete collection of bhajan lyrics. Search, filter by raga, and discover sacred devotional songs from various traditions.">
+    <title>All Bhajans — Anaadi Anaahata</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='%23ff9500' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='20' fill='%23ff9500'/></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Page-specific styles */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto var(--space-3xl);
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-lg) var(--space-xl);
+            padding-left: 60px;
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            background: var(--color-bg-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            color: var(--color-text-primary);
+            transition: all var(--transition-base);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-xl);
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: var(--text-xl);
+            color: var(--color-text-muted);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .filter-pill {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--color-bg-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .filter-pill:hover,
+        .filter-pill.active {
+            background: rgba(255, 149, 0, 0.1);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .results-count {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-xl);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-5xl) var(--space-xl);
+        }
+
+        .empty-state-icon {
+            font-size: var(--text-6xl);
+            margin-bottom: var(--space-lg);
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-sm);
+        }
+
+        .empty-state-text {
+            color: var(--color-text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                <span class="logo-text">Anaadi Anaahata</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bhajans.html" class="nav-link">Bhajans</a>
+                <a href="ragas.html" class="nav-link">Ragas</a>
+                <a href="index.html#about" class="nav-link">About</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+        <a href="index.html" class="menu-overlay-link">Home</a>
+        <a href="bhajans.html" class="menu-overlay-link">Bhajans</a>
+        <a href="ragas.html" class="menu-overlay-link">Ragas</a>
+        <a href="index.html#about" class="menu-overlay-link">About</a>
+    </div>
+
+    <!-- Floating Container -->
+    <div class="floating-container">
+
+        <!-- Page Header -->
+        <section class="section" style="padding-top: calc(80px + var(--space-4xl));">
+            <div class="section-header reveal">
+                <span class="section-eyebrow">Complete Collection</span>
+                <h1 class="section-title">All Bhajans</h1>
+                <p class="section-description">
+                    Browse our library of devotional songs. Search by title, deity, or raga to find the perfect bhajan.
+                </p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-container reveal">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput"
+                    placeholder="Search bhajans by title, deity, or raga..." autocomplete="off">
+            </div>
+
+            <!-- Filter by Raga -->
+            <div class="filter-bar reveal">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="bhairavi">Bhairavi</button>
+                <button class="filter-pill" data-filter="yaman">Yaman</button>
+                <button class="filter-pill" data-filter="bhupali">Bhupali</button>
+                <button class="filter-pill" data-filter="kafi">Kafi</button>
+                <button class="filter-pill" data-filter="desh">Desh</button>
+                <button class="filter-pill" data-filter="malkauns">Malkauns</button>
+            </div>
+
+            <!-- Results Count -->
+            <p class="results-count reveal">
+                <span id="resultCount">--</span> bhajans found
+            </p>
+
+            <!-- Bhajans Grid -->
+            <div class="bhajans-grid" id="bhajansGrid">
+
+                <!-- Bolo Bolo Sab Mil Bolo -->
+                <a href="bhajan-detail.html" class="bhajan-card reveal" data-raga="natabhairavi">
+                    <div class="bhajan-card-image">🙏</div>
+                    <div class="bhajan-card-content">
+                        <span class="bhajan-card-raga">Natabhairavi</span>
+                        <h3 class="bhajan-card-title">Bolo Bolo Sab Mil Bolo</h3>
+                        <p class="bhajan-card-deity">Lord Shiva</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Empty State (hidden by default) -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">🎵</div>
+                <h3 class="empty-state-title">No bhajans found</h3>
+                <p class="empty-state-text">Try a different search term or filter.</p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">Anaadi Anaahata</span>
+                    </div>
+                    <p class="footer-description">
+                        Making the timeless beauty of devotional bhajans accessible to everyone.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Navigate</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="bhajans.html" class="footer-link">All Bhajans</a>
+                        <a href="ragas.html" class="footer-link">Ragas</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Ragas</h4>
+                    <div class="footer-links">
+                        <a href="ragas.html" class="footer-link">Bhairavi</a>
+                        <a href="ragas.html" class="footer-link">Yaman</a>
+                        <a href="ragas.html" class="footer-link">Bhupali</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Contribute</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Anaadi Anaahata</span>
+                <span style="font-family: var(--font-sanskrit);">॥ शान्तिः ॥</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Tanpura Widget -->
+    <div class="tanpura-widget collapsed" id="tanpuraWidget">
+        <div class="tanpura-panel">
+            <div class="tanpura-header">
+                <span class="tanpura-title">Tanpura</span>
+                <span class="tanpura-shruti-display" id="tanpuraShrutiDisplay">Sa (C)</span>
+            </div>
+            <div class="tanpura-controls">
+                <button class="tanpura-play-btn" id="tanpuraPlayBtn" aria-label="Play Tanpura">
+                    <span>🎵</span>
+                </button>
+                <select class="tanpura-shruti-select" id="tanpuraShrutiSelect">
+                    <option value="C">C - Sa</option>
+                    <option value="C#">C# - Re♭</option>
+                    <option value="D">D - Re</option>
+                    <option value="D#">D# - Ga♭</option>
+                    <option value="E">E - Ga</option>
+                    <option value="F">F - Ma</option>
+                    <option value="F#">F# - Ma♯</option>
+                    <option value="G">G - Pa</option>
+                    <option value="G#">G# - Dha♭</option>
+                    <option value="A">A - Dha</option>
+                    <option value="A#">A# - Ni♭</option>
+                    <option value="B">B - Ni</option>
+                </select>
+            </div>
+            <div class="tanpura-volume-row">
+                <span class="tanpura-volume-label">🔈</span>
+                <input type="range" class="tanpura-volume-slider" id="tanpuraVolume" min="0" max="1" step="0.05"
+                    value="0.5">
+                <span class="tanpura-volume-label">🔊</span>
+            </div>
+        </div>
+        <button class="tanpura-toggle-btn" id="tanpuraToggle" aria-label="Toggle Tanpura">tanpura</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="tanpura.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Page-specific: Filter pills functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const bhajanCards = document.querySelectorAll('.bhajan-card');
+            const resultCount = document.getElementById('resultCount');
+            const emptyState = document.getElementById('emptyState');
+            const bhajansGrid = document.getElementById('bhajansGrid');
+
+            function updateCount() {
+                const visible = document.querySelectorAll('.bhajan-card:not([style*="display: none"])').length;
+                resultCount.textContent = visible;
+
+                if (visible === 0) {
+                    emptyState.style.display = 'block';
+                    bhajansGrid.style.display = 'none';
+                } else {
+                    emptyState.style.display = 'none';
+                    bhajansGrid.style.display = 'grid';
+                }
+            }
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', function () {
+                    const filter = this.dataset.filter;
+
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+
+                    bhajanCards.forEach(card => {
+                        const raga = card.querySelector('.bhajan-card-raga').textContent.toLowerCase();
+
+                        if (filter === 'all' || raga.includes(filter)) {
+                            card.style.display = '';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    updateCount();
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase().trim();
+
+                // Reset filter pills
+                filterPills.forEach(p => p.classList.remove('active'));
+                filterPills[0].classList.add('active');
+
+                bhajanCards.forEach(card => {
+                    const title = card.querySelector('.bhajan-card-title').textContent.toLowerCase();
+                    const raga = card.querySelector('.bhajan-card-raga').textContent.toLowerCase();
+                    const deity = card.querySelector('.bhajan-card-deity').textContent.toLowerCase();
+
+                    if (title.includes(query) || raga.includes(query) || deity.includes(query)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                updateCount();
+            });
+
+            // Initial count
+            updateCount();
+        });
+    </script>
+</body>
+
+</html>

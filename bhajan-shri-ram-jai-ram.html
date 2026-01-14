@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn this beautiful bhajan with lyrics, audio guide, and video tutorial. Includes Sanskrit text with transliteration.">
+    <title>Shri Ram Jai Ram — Anaadi Anaahata</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='%23ff9500' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='20' fill='%23ff9500'/></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Page-specific styles */
+        .bhajan-hero {
+            text-align: center;
+            padding: calc(80px + var(--space-4xl)) var(--space-xl) var(--space-3xl);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .bhajan-hero-raga {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-primary);
+            background: rgba(255, 149, 0, 0.1);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-lg);
+        }
+
+        .bhajan-hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(var(--text-3xl), 6vw, var(--text-5xl));
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+
+        .bhajan-hero-sanskrit {
+            font-family: var(--font-sanskrit);
+            font-size: var(--text-2xl);
+            color: var(--color-primary);
+            opacity: 0.8;
+            margin-bottom: var(--space-lg);
+        }
+
+        .bhajan-hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2xl);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            flex-wrap: wrap;
+        }
+
+        .bhajan-hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-xl);
+            transition: color var(--transition-base);
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: var(--space-3xl);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+        }
+
+        .lyrics-main {
+            min-width: 0;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        .sidebar-card-title {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .raga-info {
+            margin-bottom: var(--space-lg);
+        }
+
+        .raga-name {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .raga-description {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .raga-scales {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-md);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 149, 0, 0.1);
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .related-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .related-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+
+        .related-item:hover {
+            background: rgba(255, 149, 0, 0.08);
+        }
+
+        .related-item-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.2), rgba(255, 215, 0, 0.1));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+            flex-shrink: 0;
+        }
+
+        .related-item-info {
+            min-width: 0;
+        }
+
+        .related-item-title {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .related-item-raga {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+        }
+
+        /* Video placeholder */
+        .video-container {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--space-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .video-placeholder-icon {
+            font-size: var(--text-5xl);
+            opacity: 0.5;
+        }
+
+        .video-placeholder-text {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+
+        /* Lyrics section */
+        .lyrics-section-title {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .lyrics-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--space-lg);
+            }
+
+            .sidebar-card {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><img src="assets/logo.png" alt="Anaadi Anaahata"></div>
+                <span class="logo-text">Anaadi Anaahata</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bhajans.html" class="nav-link">Bhajans</a>
+                <a href="ragas.html" class="nav-link">Ragas</a>
+                <a href="index.html#about" class="nav-link">About</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+        <a href="index.html" class="menu-overlay-link">Home</a>
+        <a href="bhajans.html" class="menu-overlay-link">Bhajans</a>
+        <a href="ragas.html" class="menu-overlay-link">Ragas</a>
+        <a href="index.html#about" class="menu-overlay-link">About</a>
+    </div>
+
+    <!-- Floating Container -->
+    <div class="floating-container">
+
+        <!-- Bhajan Hero -->
+        <div class="bhajan-hero">
+            <a href="bhajans.html" class="back-link reveal">← Back to All Bhajans</a>
+
+            <span class="bhajan-hero-raga reveal">Bhairavi</span>
+
+            <h1 class="bhajan-hero-title reveal">Shri Ram Jai Ram</h1>
+            <p class="bhajan-hero-sanskrit reveal">श्री राम जय राम</p>
+
+            <div class="bhajan-hero-meta reveal">
+                <span class="bhajan-hero-meta-item">🙏 Lord Rama</span>
+                <span class="bhajan-hero-meta-item">🎵 Bhairavi</span>
+                <span class="bhajan-hero-meta-item">⏱️ ~4 min</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-wrapper">
+
+            <!-- Main Lyrics Section -->
+            <div class="lyrics-main">
+
+                <!-- Audio Player -->
+                <div class="media-player reveal">
+                    <div class="media-player-controls">
+                        <button class="play-button" aria-label="Play">
+                            <span>▶</span>
+                        </button>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <span class="time-display">0:00 / 5:23</span>
+                    </div>
+                </div>
+
+                <!-- Video Section (Placeholder) -->
+                <div class="video-container reveal">
+                    <span class="video-placeholder-icon">🎬</span>
+                    <span class="video-placeholder-text">Video will be added soon</span>
+                </div>
+
+                <!-- Lyrics -->
+                <div class="lyrics-container reveal">
+
+                    <h2 class="lyrics-section-title">Lyrics</h2>
+
+                    <div class="lyrics-content">
+
+                        <!-- Chorus -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                बोलो बोलो सब मिल बोलो ॐ नमः शिवाय
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Bolo Bolo Sab Mil Bolo Om Namah Shivaya
+                            </p>
+                            <p class="lyrics-line">
+                                Chant together, everyone chant Om Namah Shivaya
+                            </p>
+                        </div>
+
+                        <!-- Refrain -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                ॐ नमः शिवाय ॐ नमः शिवाय
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Om Namah Shivaya Om Namah Shivaya
+                            </p>
+                            <p class="lyrics-line">
+                                I bow to Lord Shiva, I bow to Lord Shiva
+                            </p>
+                        </div>
+
+                        <!-- Verse 1 -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                जूटा जटा में गंगाधारी<br>
+                                त्रिशूल धारी डमरू बजावे
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Joota Jata Mey Gangadhari<br>
+                                Trishoola Dhari Damaru Bajaavey
+                            </p>
+                            <p class="lyrics-line">
+                                With matted locks bearing the Ganga<br>
+                                Holding the trident, playing the damaru
+                            </p>
+                        </div>
+
+                        <!-- Verse 2 -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                डमा डमा डमा डमा डमरू बजा<br>
+                                गूँज उठाओ ॐ नमः शिवाय
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Dama Dama Dama Dama Damaru Bajaa<br>
+                                Goonj Utao Om Namah Shivaya
+                            </p>
+                            <p class="lyrics-line">
+                                The damaru resounds Dama Dama<br>
+                                Let the chant of Om Namah Shivaya echo
+                            </p>
+                        </div>
+
+                        <!-- Closing -->
+                        <div class="lyrics-verse">
+                            <p class="lyrics-line lyrics-line-sanskrit">
+                                ॐ नमः शिवाय<br>
+                                हर ॐ नमः शिवाय (२)<br>
+                                बोलो बोलो सब मिल बोलो...
+                            </p>
+                            <p class="lyrics-line lyrics-line-transliteration">
+                                Om Namah Shivaya<br>
+                                Hara Om Namah Shivaya (2)<br>
+                                Bolo Bolo Sab Mil Bolo...
+                            </p>
+                            <p class="lyrics-line">
+                                Om Namah Shivaya<br>
+                                Hara Om Namah Shivaya (repeat twice)<br>
+                                Chant together, everyone chant...
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Meaning Section -->
+                <div class="lyrics-container reveal" style="margin-top: var(--space-3xl);">
+                    <h2 class="lyrics-section-title">Meaning & Significance</h2>
+
+                    <div style="color: var(--color-text-secondary); line-height: 1.9;">
+                        <p style="margin-bottom: var(--space-lg);">
+                            <strong>"Om Namah Shivaya"</strong> is one of the most sacred and powerful mantras in
+                            Hinduism, known as the Panchakshari (five-syllable) mantra dedicated to Lord Shiva. This
+                            bhajan invites everyone to join together in collective chanting, creating a powerful
+                            spiritual vibration.
+                        </p>
+                        <p style="margin-bottom: var(--space-lg);">
+                            The imagery describes Lord Shiva with his iconic attributes: the sacred river Ganga flowing
+                            from his matted locks (jata), the trident (trishul) symbolizing the three aspects of
+                            consciousness, and the damaru drum whose rhythmic sound represents the cosmic vibration of
+                            creation.
+                        </p>
+                        <p>
+                            The repetitive "Dama Dama" mimics the sound of Shiva's damaru, believed to be the primordial
+                            sound from which all music and language originated. Chanting this bhajan together is said to
+                            invoke Shiva's blessings and create an atmosphere of divine peace.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <!-- Raga Info -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Raga Information</h3>
+                    <div class="raga-info">
+                        <p class="raga-name">Natabhairavi</p>
+                        <p class="raga-description">
+                            Natabhairavi is the 20th Melakarta raga in Carnatic music, equivalent to the natural minor
+                            scale (Aeolian mode) in Western music. It evokes moods of grandeur, devotion, and pensive
+                            longing. Best performed during late morning hours.
+                        </p>
+                        <div class="raga-scales">
+                            <div>Aroha: S R₂ G₂ M₁ P D₁ N₂ S'</div>
+                            <div>Avaroha: S' N₂ D₁ P M₁ G₂ R₂ S</div>
+                        </div>
+                    </div>
+                    <a href="ragas.html" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                        View All in Natabhairavi
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" id="copyLyrics">
+                            📋 Copy Lyrics
+                        </button>
+                        <button class="action-btn">
+                            🔗 Share
+                        </button>
+                        <button class="action-btn">
+                            🖨️ Print
+                        </button>
+                        <button class="action-btn">
+                            ⭐ Favorite
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Related Bhajans -->
+                <div class="sidebar-card reveal">
+                    <h3 class="sidebar-card-title">Related Shiva Bhajans</h3>
+                    <div class="related-list">
+                        <a href="bhajan-detail.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Shiva Shiva Shankara</p>
+                                <p class="related-item-raga">Bhairavi</p>
+                            </div>
+                        </a>
+                        <a href="bhajan-detail.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Om Jai Shiv Omkara</p>
+                                <p class="related-item-raga">Kafi</p>
+                            </div>
+                        </a>
+                        <a href="bhajan-detail.html" class="related-item">
+                            <div class="related-item-icon">🙏</div>
+                            <div class="related-item-info">
+                                <p class="related-item-title">Har Har Mahadev</p>
+                                <p class="related-item-raga">Natabhairavi</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" style="margin-top: var(--space-5xl);">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">Anaadi Anaahata</span>
+                    </div>
+                    <p class="footer-description">
+                        Making the timeless beauty of devotional bhajans accessible to everyone.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Navigate</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="bhajans.html" class="footer-link">All Bhajans</a>
+                        <a href="ragas.html" class="footer-link">Ragas</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Ragas</h4>
+                    <div class="footer-links">
+                        <a href="ragas.html" class="footer-link">Bhairavi</a>
+                        <a href="ragas.html" class="footer-link">Yaman</a>
+                        <a href="ragas.html" class="footer-link">Bhupali</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Connect</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Contribute</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2024 Anaadi Anaahata</span>
+                <span style="font-family: var(--font-sanskrit);">॥ शान्तिः ॥</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Tanpura Widget -->
+    <div class="tanpura-widget collapsed" id="tanpuraWidget">
+        <div class="tanpura-panel">
+            <div class="tanpura-header">
+                <span class="tanpura-title">Tanpura</span>
+                <span class="tanpura-shruti-display" id="tanpuraShrutiDisplay">Sa (C)</span>
+            </div>
+            <div class="tanpura-controls">
+                <button class="tanpura-play-btn" id="tanpuraPlayBtn" aria-label="Play Tanpura">
+                    <span>🎵</span>
+                </button>
+                <select class="tanpura-shruti-select" id="tanpuraShrutiSelect">
+                    <option value="C">C - Sa</option>
+                    <option value="C#">C# - Re♭</option>
+                    <option value="D">D - Re</option>
+                    <option value="D#">D# - Ga♭</option>
+                    <option value="E">E - Ga</option>
+                    <option value="F">F - Ma</option>
+                    <option value="F#">F# - Ma♯</option>
+                    <option value="G">G - Pa</option>
+                    <option value="G#">G# - Dha♭</option>
+                    <option value="A">A - Dha</option>
+                    <option value="A#">A# - Ni♭</option>
+                    <option value="B">B - Ni</option>
+                </select>
+            </div>
+            <div class="tanpura-volume-row">
+                <span class="tanpura-volume-label">🔈</span>
+                <input type="range" class="tanpura-volume-slider" id="tanpuraVolume" min="0" max="1" step="0.05"
+                    value="0.5">
+                <span class="tanpura-volume-label">🔊</span>
+            </div>
+        </div>
+        <button class="tanpura-toggle-btn" id="tanpuraToggle" aria-label="Toggle Tanpura">tanpura</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="tanpura.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
